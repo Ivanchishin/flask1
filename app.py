@@ -13,7 +13,7 @@ class Advertisement(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(100), nullable=False)
     description = db.Column(db.Text, nullable=False)
-    created_at = db.Column(db.DateTime)
+    created_at = db.Column(db.DateTime, default=datetime.now())
     owner = db.Column(db.String(50), nullable=False)
 
 
@@ -50,9 +50,9 @@ def get_ad(adv_id):
     })
 
 
-@app.route('/ads/<int:adv_id>', methods=['DELETE'])
-def delete_ad(ad_id):
-    ad = Advertisement.query.get_or_404(ad_id)
+@app.route('/advert/<int:adv_id>', methods=['DELETE'])
+def delete_ad(adv_id):
+    ad = Advertisement.query.get_or_404(adv_id)
 
     db.session.delete(ad)
     db.session.commit()
